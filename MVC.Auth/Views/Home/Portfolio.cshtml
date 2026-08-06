@@ -1,0 +1,40 @@
+﻿@{
+    // page title shown in the browser tab, uses the shared _Layout
+    ViewData["Title"] = "Portfolio";
+}
+
+<div class="site-card">
+    <span class="auth-eyebrow d-block">MY APPLICATION · PROTECTED PAGE</span>
+    <h1 class="auth-title" style="font-size: 1.65rem;">My Portfolio</h1>
+    <p class="auth-subtitle">This page is protected — only authenticated users can view it.</p>
+
+    <section class="mb-4">
+        <h4>About Me</h4>
+        <p>Hi, I'm Eirene Karunungan, a BSIT student. This is my portfolio page, built as part of my IT Elective 2 midterm project on ASP.NET Core MVC authentication.</p>
+    </section>
+
+    <section class="mb-4">
+        <h4>Skills</h4>
+        <ul>
+            <li>C# / ASP.NET Core MVC</li>
+            <li>HTML, CSS, Bootstrap</li>
+            <li>JavaScript / jQuery</li>
+            <li>Git &amp; GitHub</li>
+        </ul>
+    </section>
+
+    <section class="mb-4">
+        <h4>Projects</h4>
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">MVC.Auth</h5>
+                <p class="card-text">An ASP.NET Core MVC app implementing cookie-based authentication: login, logout, forgot/change password, and account lockout after failed attempts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-0">
+        <h4>Contact</h4>
+        <p class="mb-0">Email: your-email@example.com</p>
+    </section>
+</div>

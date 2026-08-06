@@ -1,44 +1,34 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] - My Application</title>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>@ViewData["Title"] - My Application</title>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-</head>
+		<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+		<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+		<link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+	</head>
 
-<body class="bg-light">
+	<body class="auth-body">
 
-    <div class="container">
-        <div class="row justify-content-center align-items-center vh-100">
-            <div class="col-md-6 col-lg-5">
+		<div class="auth-card">
 
-                <div class="text-center mb-4">
-                    <h2 class="fw-bold">My Application</h2>
-                    <p class="text-muted">Please sign in to continue</p>
-                </div>
+			<span class="auth-eyebrow">@(ViewData["Eyebrow"] ?? "MY APPLICATION · ACCOUNT ACCESS")</span>
+			<h1 class="auth-title">@(ViewData["Title"] ?? "Sign in")</h1>
+			<p class="auth-subtitle">@(ViewData["Subtitle"] ?? "Please sign in to your account to continue.")</p>
 
-                <div class="card shadow border-0">
-                    <div class="card-body p-4">
+			@RenderBody()
 
-                        @RenderBody()
+			<div class="auth-copy">
+				&copy; @DateTime.Now.Year My Application
+			</div>
 
-                    </div>
-                </div>
+		</div>
 
-                <div class="text-center mt-3 text-muted small">
-                    &copy; @DateTime.Now.Year My Application
-                </div>
+		<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
-            </div>
-        </div>
-    </div>
+		@await RenderSectionAsync("Scripts", required: false)
 
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-
-    @await RenderSectionAsync("Scripts", required: false)
-
-</body>
+	</body>
 </html>

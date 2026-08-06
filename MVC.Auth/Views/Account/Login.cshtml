@@ -1,23 +1,31 @@
-﻿@{
+﻿@model LoginViewModel
+@{
     Layout = "_AuthLayout";
+    ViewData["Eyebrow"] = "MY APPLICATION · ACCOUNT ACCESS";
+    ViewData["Title"] = "Sign in";
+    ViewData["Subtitle"] = "Please sign in to your account to continue.";
 }
-
-@model LoginViewModel
-<h2>Account Login</h2>
 
 <form asp-action="Login" method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
     <div class="form-group">
-        <label asp-for="Email" class="control-label"></label>
-        <input asp-for="Email" class="form-control" />
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" class="form-control" placeholder="you@example.com" />
         <span asp-validation-for="Email" class="text-danger"></span>
     </div>
+
     <div class="form-group">
-        <label asp-for="Password" class="control-label"></label>
-        <input asp-for="Password" class="form-control" type="password" />
+        <label asp-for="Password">Password</label>
+        <input asp-for="Password" class="form-control" type="password" placeholder="••••••••" />
         <span asp-validation-for="Password" class="text-danger"></span>
     </div>
+
     <div class="form-group">
-        <input type="submit" value="Login" class="btn btn-primary" />
-    </div>  
+        <button type="submit" class="auth-submit">Sign in &rarr;</button>
+    </div>
 </form>
+
+<div class="auth-footer-link">
+    <a asp-controller="Account" asp-action="ForgotPassword">Forgot Password?</a>
+</div>
