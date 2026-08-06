@@ -8,9 +8,11 @@ using System.Security.Claims;
 
 namespace MVC.Auth.Controllers
 {
-    [Authorize]
+    
     public class HomeController : Controller
     {
+
+        [Authorize]
         public IActionResult Portfolio()
         {
             return View();
@@ -19,22 +21,21 @@ namespace MVC.Auth.Controllers
         {
             var user = HttpContext.User.Identity;
 
-            var country = HttpContext.User.Claims.FirstOrDefault(x => x.Type == ClaimTypes.Country)?.Value;
+            //var country = HttpContext.User.Claims.FirstOrDefault(x => x.Type == ClaimTypes.Country)?.Value;
 
-            if(country == "Philippines")
-            {
-                return RedirectToAction("Privacy");
-            }
+            //if(country == "Philippines")
+            //{
+            //    return RedirectToAction("Privacy");
+            //}
 
             return View();
         }
 
-        public async Task<IActionResult> Privacy()
+        public IActionResult Privacy()
         {
             var user = HttpContext.User.Identity;
 
-            ViewBag.WelcomeScript = $"Welcome back to the Philippines {user?.Name}!";
-            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            ViewBag.WelcomeScript = $"Welcome, {user?.Name}!";
             return View();
         }
 
