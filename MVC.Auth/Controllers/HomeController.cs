@@ -8,7 +8,7 @@ using System.Security.Claims;
 
 namespace MVC.Auth.Controllers
 {
-    
+
     public class HomeController : Controller
     {
 
@@ -39,6 +39,7 @@ namespace MVC.Auth.Controllers
             return View();
         }
 
+        [AllowAnonymous]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

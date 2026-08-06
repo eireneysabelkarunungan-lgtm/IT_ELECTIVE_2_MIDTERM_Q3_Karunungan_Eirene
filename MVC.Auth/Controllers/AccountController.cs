@@ -10,11 +10,13 @@ namespace MVC.Auth.Controllers
 {
     public class AccountController : Controller
     {
+        [AllowAnonymous]
         public IActionResult Login()
         {
             return View();
         }
 
+        [AllowAnonymous]
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
@@ -77,6 +79,7 @@ namespace MVC.Auth.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        [AllowAnonymous]
         [HttpPost]
         public async Task<IActionResult> Logout()
         {
@@ -85,11 +88,13 @@ namespace MVC.Auth.Controllers
             return RedirectToAction("Login", "Account");
         }
 
+        [AllowAnonymous]
         public IActionResult ForgotPassword()
         {
             return View();
         }
 
+        [AllowAnonymous]
         [HttpPost]
         public IActionResult ForgotPassword(ForgotPasswordViewModel model)
         {
@@ -107,11 +112,13 @@ namespace MVC.Auth.Controllers
             return RedirectToAction("ResetPassword", new { email = user.Email });
         }
 
+        [AllowAnonymous]
         public IActionResult ResetPassword(string email)
         {
             return View(new ResetPasswordViewModel { Email = email });
         }
 
+        [AllowAnonymous]
         [HttpPost]
         public IActionResult ResetPassword(ResetPasswordViewModel model)
         {
