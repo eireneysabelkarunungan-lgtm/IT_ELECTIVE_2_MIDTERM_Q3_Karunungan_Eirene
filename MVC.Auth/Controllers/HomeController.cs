@@ -11,6 +11,10 @@ namespace MVC.Auth.Controllers
     [Authorize]
     public class HomeController : Controller
     {
+        public IActionResult Portfolio()
+        {
+            return View();
+        }
         public IActionResult Index()
         {
             var user = HttpContext.User.Identity;
