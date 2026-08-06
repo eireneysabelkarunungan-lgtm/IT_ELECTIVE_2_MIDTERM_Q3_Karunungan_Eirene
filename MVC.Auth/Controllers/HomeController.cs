@@ -28,6 +28,7 @@ namespace MVC.Auth.Controllers
             //    return RedirectToAction("Privacy");
             //}
 
+            ViewBag.WelcomeScript = $"Welcome, {user?.Name}!";
             return View();
         }
 
@@ -35,7 +36,7 @@ namespace MVC.Auth.Controllers
         {
             var user = HttpContext.User.Identity;
 
-            ViewBag.WelcomeScript = $"Welcome, {user?.Name}!";
+            
             return View();
         }
 
